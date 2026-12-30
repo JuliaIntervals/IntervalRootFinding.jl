@@ -221,6 +221,7 @@ function roots(f, region ; kwargs...)
     )
 
     rts = vcat(result.final_regions, result.unfinished_regions)
+    filter!(rt -> !isempty_region(root_region(rt)), rts)
     return map(rts) do rt
         if rt.status == :unknown && rt.convergence == :none
             return Root(rt.region, rt.status, :max_iterartion, rt.error)

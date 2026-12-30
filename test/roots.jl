@@ -137,6 +137,10 @@ end
 end
 
 @testset "Root at infinity" begin
+    # Empty intervals can remain among the unfinished regions (#252).
+    rts = roots(x -> 1/x, interval(-Inf, Inf))
+    @test all(rt -> !isempty_region(root_region(rt)), rts)
+
     for contractor in newtonlike_methods
         pb = RootProblem(x -> 1/x, interval(1, Inf) ; contractor)
 
